@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  @apply bg-bg font-sans text-ink leading-relaxed overflow-x-hidden;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(184,243,107,.08), transparent 32rem),
+    radial-gradient(ellipse at 0% 45%, rgba(139,212,255,.06), transparent 28rem),
+    #0b0d12;
+}
+:focus-visible { outline: 2px solid #b8f36b; outline-offset: 3px; }
+
+@layer components {
+  .container-x { width: min(1120px, calc(100% - 44px)); @apply mx-auto; }
+  .section { @apply py-[82px] md:py-28; }
+  .kicker { @apply mb-3.5 font-mono text-xs font-medium uppercase tracking-[.16em] text-accent; }
+  .title { @apply max-w-[700px] text-[clamp(2rem,5vw,3.45rem)] font-bold leading-[1.12] tracking-[-.055em]; }
+  .intro { @apply mt-[18px] max-w-[570px] text-muted; }
+  .btn { @apply inline-flex items-center justify-center gap-2.5 rounded-full px-[18px] py-3 text-[13px] font-extrabold transition duration-200 hover:-translate-y-[3px]; }
+  .btn-primary { @apply bg-accent text-[#11150b]; }
+  .btn-secondary { @apply border border-line bg-white/[.025] text-ink hover:bg-surface2; }
+  .chip { @apply rounded-lg border border-white/10 bg-[#171b24] px-3 py-2 font-mono text-[11px] text-[#c6ccd6]; }
+
+  /* hero art */
+  .orbit { @apply relative grid aspect-square w-[260px] place-items-center rounded-full border border-white/[.13] sm:w-[300px] md:w-[390px] max-w-[90%]; }
+  .orbit::before, .orbit::after { content: ""; @apply absolute rounded-full; }
+  .orbit::before { inset: 28px; border: 1px dashed rgba(255,255,255,.14); animation: orbit-spin 56s linear infinite reverse; }
+  .orbit::after { inset: 70px; border: 1px solid rgba(184,243,107,.22); }
+  .core { @apply grid -rotate-[8deg] place-items-center rounded-[30px] text-[46px] font-extrabold tracking-[-.1em] text-[#17200d] h-[115px] w-[115px] md:h-[175px] md:w-[175px] md:rounded-[42px] md:text-[68px];
+    background: linear-gradient(145deg, #d3ff9b, #8eaf5a 55%, #293b1d); box-shadow: 0 25px 90px rgba(184,243,107,.2); }
+  .float-tag { @apply absolute rounded-xl border border-line bg-[#191e28] px-3.5 py-2.5 font-mono text-[11px] text-[#dfe4eb]; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+
+  .orbit-tag { @apply block whitespace-nowrap rounded-xl border border-line bg-[#191e28] px-3 py-2 font-mono text-[10px] text-[#dfe4eb] transition duration-700 ease-out sm:text-[11px] md:px-3.5 md:py-2.5; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+
+  /* about */
+  .about-card { @apply relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-card border border-line p-[30px] md:min-h-[330px];
+    background: linear-gradient(145deg, #171b24, #10131a); }
+  .about-card::after { content: "</>"; @apply absolute -bottom-12 -right-2.5 font-mono text-[180px] font-extrabold; color: rgba(184,243,107,.07); }
+
+  /* projects */
+  .project { @apply flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition duration-300 hover:-translate-y-[7px] hover:border-accent/40; }
+  .project-visual { @apply relative grid min-h-[210px] place-items-center overflow-hidden p-[22px] sm:min-h-[245px]; }
+  .mock-window { @apply w-[84%] -rotate-[4deg] rounded-xl border border-white/20 bg-[#0a0d13]/85 p-3; box-shadow: 0 25px 60px rgba(0,0,0,.28); }
+  .mock-top { @apply flex gap-1 border-b border-white/10 pb-2.5; }
+  .mock-top i { @apply h-[5px] w-[5px] rounded-full bg-[#77818d]; }
+  .mock-body { @apply grid grid-cols-2 gap-2 pt-3; }
+  .mock-block { @apply h-12 rounded-md; background: linear-gradient(135deg, rgba(184,243,107,.4), rgba(184,243,107,.05)); }
+  .mock-block:nth-child(2) { background: rgba(139,212,255,.2); }
+  .mock-block:nth-child(3) { @apply col-span-2 h-[70px]; background: rgba(255,255,255,.08); }
+
+  /* timeline */
+  .timeline { @apply relative mt-[55px] max-w-[820px]; }
+  .timeline::before { content: ""; @apply absolute bottom-3 left-2 top-2 w-px; background: linear-gradient(#b8f36b, rgba(255,255,255,.08)); }
+  .timeline-dot { @apply z-10 mt-[5px] h-[17px] w-[17px] rounded-full border-2 border-accent bg-bg; box-shadow: 0 0 0 5px rgba(184,243,107,.08); }
+}
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Orbit animation: tags orbit, counter-rotate to stay upright, and gently bob */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-bob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+.orbit-spin { animation: orbit-spin 56s linear infinite; }
+.orbit-counter { animation: orbit-spin 56s linear infinite reverse; }
+.orbit-float { animation: orbit-bob 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit::before, .orbit-spin, .orbit-counter, .orbit-float { animation: none !important; }
+}
