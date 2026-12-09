@@ -8,8 +8,8 @@ export const profile = {
   location: "Cumilla, Bangladesh",
   email: "abirhasanjust123@gmail.com",
   phone: "+8801521746615",
-  github: "https://github.com/", // TODO: tomar GitHub link
-  linkedin: "https://linkedin.com/", // TODO: tomar LinkedIn link
+  github: "https://github.com/just-abir/",
+  linkedin: "https://www.linkedin.com/in/abir-hasan-24bb302a2/",
   tagline:
     "A CSE student and full-stack developer building modern web apps with React, Next.js and Node.js — and AI-powered products with LLMs and RAG.",
   about: [
@@ -27,25 +27,61 @@ export const profile = {
 export type Skill = { name: string; icon?: string; color?: string }; // color = hex override for dark logos
 
 export const skills: { title: string; items: Skill[] }[] = [
-  { title: "Programming languages", items: [
-    { name: "JavaScript", icon: "javascript" }, { name: "TypeScript", icon: "typescript" },
-    { name: "C", icon: "c" }, { name: "C++", icon: "cplusplus" } ] },
-  { title: "Frontend", items: [
-    { name: "React.js", icon: "react" }, { name: "Next.js", icon: "nextdotjs", color: "ffffff" },
-    { name: "Redux Toolkit", icon: "redux" }, { name: "Tailwind CSS", icon: "tailwindcss" },
-    { name: "shadcn/ui", icon: "shadcnui", color: "ffffff" } ] },
-  { title: "Backend", items: [
-    { name: "Node.js", icon: "nodedotjs" }, { name: "Express.js", icon: "express", color: "ffffff" },
-    { name: "REST API", icon: "rest" }, { name: "JWT Auth", icon: "jsonwebtokens", color: "ffffff" } ] },
-  { title: "AI & LLM", items: [
-    { name: "Gemini API", icon: "googlegemini" }, { name: "RAG", icon: "rag" },
-    { name: "LangChain", icon: "langchain", color: "ffffff" }, { name: "Qdrant", icon: "qdrant" } ] },
-  { title: "Databases", items: [
-    { name: "MongoDB", icon: "mongodb" }, { name: "MySQL", icon: "mysql" },
-    { name: "Supabase", icon: "supabase" }, { name: "Firebase", icon: "firebase" } ] },
-  { title: "Cloud & DevOps", items: [
-    { name: "Vercel", icon: "vercel", color: "ffffff" }, { name: "Netlify", icon: "netlify" },
-    { name: "Git", icon: "git" }, { name: "GitHub", icon: "github", color: "ffffff" } ] },
+  {
+    title: "Programming languages",
+    items: [
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "C", icon: "c" },
+      { name: "C++", icon: "cplusplus" },
+    ],
+  },
+  {
+    title: "Frontend",
+    items: [
+      { name: "React.js", icon: "react" },
+      { name: "Next.js", icon: "nextdotjs", color: "ffffff" },
+      { name: "Redux Toolkit", icon: "redux" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "shadcn/ui", icon: "shadcnui", color: "ffffff" },
+    ],
+  },
+  {
+    title: "Backend",
+    items: [
+      { name: "Node.js", icon: "nodedotjs" },
+      { name: "Express.js", icon: "express", color: "ffffff" },
+      { name: "REST API", icon: "rest" },
+      { name: "JWT Auth", icon: "jsonwebtokens", color: "ffffff" },
+    ],
+  },
+  {
+    title: "AI & LLM",
+    items: [
+      { name: "Gemini API", icon: "googlegemini" },
+      { name: "RAG", icon: "rag" },
+      { name: "LangChain", icon: "langchain", color: "ffffff" },
+      { name: "Qdrant", icon: "qdrant" },
+    ],
+  },
+  {
+    title: "Databases",
+    items: [
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Firebase", icon: "firebase" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      { name: "Vercel", icon: "vercel", color: "ffffff" },
+      { name: "Netlify", icon: "netlify" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github", color: "ffffff" },
+    ],
+  },
 ];
 
 export type Project = {
@@ -55,6 +91,7 @@ export type Project = {
   highlights: string[];
   stack: string[];
   gradient: string; // tailwind gradient classes for the card visual
+  image?: string; // screenshot in /public/projects (png)
   live?: string;
   github?: string;
   status?: string;
@@ -70,8 +107,18 @@ export const projects: Project[] = [
       "Gemini AI match scores, skill gaps & interview prep plans",
       "JWT auth, resume validation & PDF reports via Puppeteer",
     ],
-    stack: ["React", "TypeScript", "Node.js", "Express.js", "Gemini API", "MongoDB", "Puppeteer", "Tailwind CSS"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "Gemini API",
+      "MongoDB",
+      "Puppeteer",
+      "Tailwind CSS",
+    ],
     gradient: "from-[#243d39] to-[#111b22]",
+    image: "/projects/talent-scanner.png",
     live: "#",
     github: "#",
   },
@@ -84,8 +131,17 @@ export const projects: Project[] = [
       "PDF ingestion, chunking, embeddings & Qdrant vector search",
       "Context-aware answers with Gemini AI and medical references",
     ],
-    stack: ["Node.js", "Express.js", "React", "MongoDB", "Qdrant", "LangChain", "Gemini AI"],
+    stack: [
+      "Node.js",
+      "Express.js",
+      "React",
+      "MongoDB",
+      "Qdrant",
+      "LangChain",
+      "Gemini AI",
+    ],
     gradient: "from-[#342c4d] to-[#171622]",
+    image: "/projects/medical-chatbot.png",
     github: "#",
     status: "In progress",
   },
@@ -100,8 +156,32 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Supabase", "Tailwind CSS"],
     gradient: "from-[#28435d] to-[#131b2b]",
+    image: "/projects/ikss-fajar.png",
     live: "#",
     github: "#",
+  },
+  {
+    title: "URL Shortener & Analytics Platform",
+    year: "2026",
+    description:
+      "A full-stack URL shortening platform with custom aliases, QR code generation, link expiration, and an interactive analytics dashboard for tracking link performance.",
+    highlights: [
+      "Custom short URLs, duplicate detection & automatic QR code generation",
+      "Click tracking with browser, OS, device analytics & interactive charts",
+      "URL validation, 20-day expiration & dark/light mode",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+    ],
+    gradient: "from-[#28435d] to-[#131b2b]",
+    image: "/projects/url-shorter.png",
+    live: "https://url-short-ms3y-taupe.vercel.app",
+    github: "https://github.com/just-abir/URL_Short",
   },
   // ➕ Aro project add korte chaile ekhane ekta notun { ... } object paste koro.
 ];

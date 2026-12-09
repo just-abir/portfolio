@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import TechIcon from "@/components/TechIcon";
@@ -109,12 +110,22 @@ export default function Home() {
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {projects.map((p) => (
-                <Reveal as="article" key={p.title} className="project">
+                <Reveal as="article" key={p.title} className="project group">
                   <div className={`project-visual bg-gradient-to-br ${p.gradient}`}>
-                    <div className="mock-window">
-                      <div className="mock-top"><i /><i /><i /></div>
-                      <div className="mock-body"><div className="mock-block" /><div className="mock-block" /><div className="mock-block" /></div>
-                    </div>
+                    {p.image ? (
+                      <Image
+                        src={p.image}
+                        alt={`${p.title} screenshot`}
+                        fill
+                        sizes="(min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-top transition duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="mock-window">
+                        <div className="mock-top"><i /><i /><i /></div>
+                        <div className="mock-body"><div className="mock-block" /><div className="mock-block" /><div className="mock-block" /></div>
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-[22px]">
                     <div className="flex items-center justify-between gap-3">
