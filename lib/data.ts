@@ -119,8 +119,8 @@ export const projects: Project[] = [
     ],
     gradient: "from-[#243d39] to-[#111b22]",
     image: "/projects/talent-scanner.png",
-    live: "#",
-    github: "#",
+    live: "https://talent-scanner0.vercel.app/",
+    github: "https://github.com/just-abir/Talent_Scanner",
   },
   {
     title: "Medical Chatbot with RAG",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     ],
     gradient: "from-[#342c4d] to-[#171622]",
     image: "/projects/medical-chatbot.png",
-    github: "#",
+    github: "https://github.com/just-abir/Rag_Implemantation",
     status: "In progress",
   },
   {
@@ -157,8 +157,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Supabase", "Tailwind CSS"],
     gradient: "from-[#28435d] to-[#131b2b]",
     image: "/projects/ikss-fajar.png",
-    live: "#",
-    github: "#",
+    live: "https://ikss-fajar-campaign.vercel.app/",
+    github: "https://github.com/just-abir/IKSS_Fajar_Campaign",
   },
   {
     title: "URL Shortener & Analytics Platform",
